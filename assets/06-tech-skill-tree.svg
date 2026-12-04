@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="440" role="img" aria-label="RPG Tech Skill Tree - Hardware Code and CAD">
+  <title>RPG Tech Skill Tree - Hardware Code and CAD</title>
+  <defs>
+    <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-strong" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.14"/>
+    </pattern>
+    <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#1E3563" fill-opacity="0.55"/>
+    </pattern>
+
+    <linearGradient id="treeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="100%" stop-color="#0A1329"/>
+    </linearGradient>
+      </defs>
+  <style>
+    .mono { font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    @keyframes busFlow {
+      from { stroke-dashoffset: 180; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .bus-flow { stroke-dasharray: 14 76; animation: busFlow 2.2s linear infinite; }
+    
+  </style>
+
+  <rect width="1200" height="440" rx="18" fill="url(#treeBg)" stroke="#1E3563" stroke-width="1.5"/>
+  <rect x="14" y="14" width="1172" height="412" rx="14" fill="url(#grid-dots)"/>
+  <rect x="450" y="22" width="300" height="44" rx="22" fill="#0D1D3B" stroke="#00D9FF" stroke-width="2" filter="url(#glow-cyan)"/>
+  <text x="600" y="49" text-anchor="middle" class="mono" font-size="14" font-weight="bold" fill="#00D9FF">⚡ SKILL TREE // VISHAL TECH ARSENAL</text>
+  <path d="M 600 66 L 600 94 L 205 94 L 205 122" fill="none" stroke="#182C54" stroke-width="4"/>
+  <path d="M 600 66 L 600 94 L 205 94 L 205 122" fill="none" stroke="#FF3B5C" stroke-width="2.5" class="bus-flow" filter="url(#glow-cyan)"/>
+  <path d="M 600 66 L 600 94 L 600 94 L 600 122" fill="none" stroke="#182C54" stroke-width="4"/>
+  <path d="M 600 66 L 600 94 L 600 94 L 600 122" fill="none" stroke="#00D9FF" stroke-width="2.5" class="bus-flow" filter="url(#glow-cyan)"/>
+  <path d="M 600 66 L 600 94 L 995 94 L 995 122" fill="none" stroke="#182C54" stroke-width="4"/>
+  <path d="M 600 66 L 600 94 L 995 94 L 995 122" fill="none" stroke="#FFB800" stroke-width="2.5" class="bus-flow" filter="url(#glow-cyan)"/>
+  <rect x="35" y="122" width="340" height="38" rx="8" fill="#0B1730" stroke="#FF3B5C" stroke-width="1.8"/>
+  <text x="205" y="146" text-anchor="middle" class="mono" font-size="13" font-weight="bold" fill="#FF3B5C">HARDWARE &amp; EMBEDDED</text>
+  <line x1="53" y1="160" x2="53" y2="394" stroke="#1A325E" stroke-width="2.5"/>
+  <line x1="53" y1="160" x2="53" y2="394" stroke="#FF3B5C" stroke-width="2" class="bus-flow"/>
+  <line x1="53" y1="192" x2="71" y2="192" stroke="#FF3B5C" stroke-width="1.8"/>
+  <circle cx="53" cy="192" r="4.5" fill="#050811" stroke="#FF3B5C" stroke-width="2"/>
+  <rect x="71" y="172" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="83" y="189" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">ESP32</text>
+  <text x="83" y="204" class="mono" font-size="9.5" fill="#94A3B8">WiFi / BLE / IoT</text>
+  <text x="359" y="188" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FF3B5C">96%</text>
+  <rect x="251" y="195" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="251" y="195" width="97.9" height="7" rx="3.5" fill="#FF3B5C"/>
+  <line x1="53" y1="241" x2="71" y2="241" stroke="#FF3B5C" stroke-width="1.8"/>
+  <circle cx="53" cy="241" r="4.5" fill="#050811" stroke="#FF3B5C" stroke-width="2"/>
+  <rect x="71" y="221" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="83" y="238" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">STM32</text>
+  <text x="83" y="253" class="mono" font-size="9.5" fill="#94A3B8">ARM Cortex-M DSP</text>
+  <text x="359" y="237" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FF3B5C">94%</text>
+  <rect x="251" y="244" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="251" y="244" width="95.9" height="7" rx="3.5" fill="#FF3B5C"/>
+  <line x1="53" y1="290" x2="71" y2="290" stroke="#FF3B5C" stroke-width="1.8"/>
+  <circle cx="53" cy="290" r="4.5" fill="#050811" stroke="#FF3B5C" stroke-width="2"/>
+  <rect x="71" y="270" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="83" y="287" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">FPGA Board</text>
+  <text x="83" y="302" class="mono" font-size="9.5" fill="#94A3B8">Hardware Logic</text>
+  <text x="359" y="286" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FF3B5C">89%</text>
+  <rect x="251" y="293" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="251" y="293" width="90.8" height="7" rx="3.5" fill="#FF3B5C"/>
+  <line x1="53" y1="339" x2="71" y2="339" stroke="#FF3B5C" stroke-width="1.8"/>
+  <circle cx="53" cy="339" r="4.5" fill="#050811" stroke="#FF3B5C" stroke-width="2"/>
+  <rect x="71" y="319" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="83" y="336" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">Jetson Nano</text>
+  <text x="83" y="351" class="mono" font-size="9.5" fill="#94A3B8">Edge AI / CUDA</text>
+  <text x="359" y="335" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FF3B5C">91%</text>
+  <rect x="251" y="342" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="251" y="342" width="92.8" height="7" rx="3.5" fill="#FF3B5C"/>
+  <line x1="53" y1="388" x2="71" y2="388" stroke="#FF3B5C" stroke-width="1.8"/>
+  <circle cx="53" cy="388" r="4.5" fill="#050811" stroke="#FF3B5C" stroke-width="2"/>
+  <rect x="71" y="368" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="83" y="385" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">Arduino</text>
+  <text x="83" y="400" class="mono" font-size="9.5" fill="#94A3B8">Rapid Prototyping</text>
+  <text x="359" y="384" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FF3B5C">98%</text>
+  <rect x="251" y="391" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="251" y="391" width="100.0" height="7" rx="3.5" fill="#FF3B5C"/>
+  <rect x="430" y="122" width="340" height="38" rx="8" fill="#0B1730" stroke="#00D9FF" stroke-width="1.8"/>
+  <text x="600" y="146" text-anchor="middle" class="mono" font-size="13" font-weight="bold" fill="#00D9FF">PROGRAMMING &amp; RTL</text>
+  <line x1="448" y1="160" x2="448" y2="394" stroke="#1A325E" stroke-width="2.5"/>
+  <line x1="448" y1="160" x2="448" y2="394" stroke="#00D9FF" stroke-width="2" class="bus-flow"/>
+  <line x1="448" y1="192" x2="466" y2="192" stroke="#00D9FF" stroke-width="1.8"/>
+  <circle cx="448" cy="192" r="4.5" fill="#050811" stroke="#00D9FF" stroke-width="2"/>
+  <rect x="466" y="172" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="478" y="189" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">C / Embedded C</text>
+  <text x="478" y="204" class="mono" font-size="9.5" fill="#94A3B8">Bare-Metal Drivers</text>
+  <text x="754" y="188" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#00D9FF">96%</text>
+  <rect x="646" y="195" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="646" y="195" width="97.9" height="7" rx="3.5" fill="#00D9FF"/>
+  <line x1="448" y1="241" x2="466" y2="241" stroke="#00D9FF" stroke-width="1.8"/>
+  <circle cx="448" cy="241" r="4.5" fill="#050811" stroke="#00D9FF" stroke-width="2"/>
+  <rect x="466" y="221" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="478" y="238" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">C++</text>
+  <text x="478" y="253" class="mono" font-size="9.5" fill="#94A3B8">DSA &amp; Firmware</text>
+  <text x="754" y="237" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#00D9FF">93%</text>
+  <rect x="646" y="244" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="646" y="244" width="94.9" height="7" rx="3.5" fill="#00D9FF"/>
+  <line x1="448" y1="290" x2="466" y2="290" stroke="#00D9FF" stroke-width="1.8"/>
+  <circle cx="448" cy="290" r="4.5" fill="#050811" stroke="#00D9FF" stroke-width="2"/>
+  <rect x="466" y="270" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="478" y="287" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">Python</text>
+  <text x="478" y="302" class="mono" font-size="9.5" fill="#94A3B8">AI / CV / Automation</text>
+  <text x="754" y="286" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#00D9FF">94%</text>
+  <rect x="646" y="293" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="646" y="293" width="95.9" height="7" rx="3.5" fill="#00D9FF"/>
+  <line x1="448" y1="339" x2="466" y2="339" stroke="#00D9FF" stroke-width="1.8"/>
+  <circle cx="448" cy="339" r="4.5" fill="#050811" stroke="#00D9FF" stroke-width="2"/>
+  <rect x="466" y="319" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="478" y="336" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">Verilog / SV</text>
+  <text x="478" y="351" class="mono" font-size="9.5" fill="#94A3B8">RTL Design &amp; TB</text>
+  <text x="754" y="335" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#00D9FF">88%</text>
+  <rect x="646" y="342" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="646" y="342" width="89.8" height="7" rx="3.5" fill="#00D9FF"/>
+  <line x1="448" y1="388" x2="466" y2="388" stroke="#00D9FF" stroke-width="1.8"/>
+  <circle cx="448" cy="388" r="4.5" fill="#050811" stroke="#00D9FF" stroke-width="2"/>
+  <rect x="466" y="368" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="478" y="385" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">Java &amp; Web</text>
+  <text x="478" y="400" class="mono" font-size="9.5" fill="#94A3B8">OOP / Front-End</text>
+  <text x="754" y="384" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#00D9FF">85%</text>
+  <rect x="646" y="391" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="646" y="391" width="86.7" height="7" rx="3.5" fill="#00D9FF"/>
+  <rect x="825" y="122" width="340" height="38" rx="8" fill="#0B1730" stroke="#FFB800" stroke-width="1.8"/>
+  <text x="995" y="146" text-anchor="middle" class="mono" font-size="13" font-weight="bold" fill="#FFB800">CAD, RF &amp; SIMULATION</text>
+  <line x1="843" y1="160" x2="843" y2="394" stroke="#1A325E" stroke-width="2.5"/>
+  <line x1="843" y1="160" x2="843" y2="394" stroke="#FFB800" stroke-width="2" class="bus-flow"/>
+  <line x1="843" y1="192" x2="861" y2="192" stroke="#FFB800" stroke-width="1.8"/>
+  <circle cx="843" cy="192" r="4.5" fill="#050811" stroke="#FFB800" stroke-width="2"/>
+  <rect x="861" y="172" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="873" y="189" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">Altium Designer</text>
+  <text x="873" y="204" class="mono" font-size="9.5" fill="#94A3B8">Multi-Layer PCB</text>
+  <text x="1149" y="188" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FFB800">91%</text>
+  <rect x="1041" y="195" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="1041" y="195" width="92.8" height="7" rx="3.5" fill="#FFB800"/>
+  <line x1="843" y1="241" x2="861" y2="241" stroke="#FFB800" stroke-width="1.8"/>
+  <circle cx="843" cy="241" r="4.5" fill="#050811" stroke="#FFB800" stroke-width="2"/>
+  <rect x="861" y="221" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="873" y="238" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">CST Studio</text>
+  <text x="873" y="253" class="mono" font-size="9.5" fill="#94A3B8">RF &amp; Antenna Sim</text>
+  <text x="1149" y="237" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FFB800">88%</text>
+  <rect x="1041" y="244" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="1041" y="244" width="89.8" height="7" rx="3.5" fill="#FFB800"/>
+  <line x1="843" y1="290" x2="861" y2="290" stroke="#FFB800" stroke-width="1.8"/>
+  <circle cx="843" cy="290" r="4.5" fill="#050811" stroke="#FFB800" stroke-width="2"/>
+  <rect x="861" y="270" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="873" y="287" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">Proteus</text>
+  <text x="873" y="302" class="mono" font-size="9.5" fill="#94A3B8">Circuit &amp; MCU Sim</text>
+  <text x="1149" y="286" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FFB800">92%</text>
+  <rect x="1041" y="293" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="1041" y="293" width="93.8" height="7" rx="3.5" fill="#FFB800"/>
+  <line x1="843" y1="339" x2="861" y2="339" stroke="#FFB800" stroke-width="1.8"/>
+  <circle cx="843" cy="339" r="4.5" fill="#050811" stroke="#FFB800" stroke-width="2"/>
+  <rect x="861" y="319" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="873" y="336" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">OpenSCAD</text>
+  <text x="873" y="351" class="mono" font-size="9.5" fill="#94A3B8">Parametric 3D</text>
+  <text x="1149" y="335" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FFB800">87%</text>
+  <rect x="1041" y="342" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="1041" y="342" width="88.7" height="7" rx="3.5" fill="#FFB800"/>
+  <line x1="843" y1="388" x2="861" y2="388" stroke="#FFB800" stroke-width="1.8"/>
+  <circle cx="843" cy="388" r="4.5" fill="#050811" stroke="#FFB800" stroke-width="2"/>
+  <rect x="861" y="368" width="298" height="40" rx="7" fill="#091328" stroke="#1E3563"/>
+  <text x="873" y="385" class="sans" font-size="12.5" font-weight="700" fill="#F1F5F9">AutoCAD</text>
+  <text x="873" y="400" class="mono" font-size="9.5" fill="#94A3B8">2D/3D Drafting</text>
+  <text x="1149" y="384" text-anchor="end" class="mono" font-size="10" font-weight="bold" fill="#FFB800">86%</text>
+  <rect x="1041" y="391" width="102" height="7" rx="3.5" fill="#050811" stroke="#1E3563"/>
+  <rect x="1041" y="391" width="87.7" height="7" rx="3.5" fill="#FFB800"/>
+</svg>

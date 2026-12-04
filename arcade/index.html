@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISHAL-R07 // SILICON ARCADE (Mario Quest + Cyber-Snake)</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: #0A1224;
+      --border: #1E3563;
+      --cyan: #00D9FF;
+      --emerald: #00FFA3;
+      --gold: #FFB800;
+      --pink: #FF2A85;
+      --purple: #9D4EDD;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #0D1B38 0%, #050811 65%);
+      color: var(--text);
+      font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+    header {
+      width: 100%;
+      max-width: 980px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 0 32px rgba(0, 217, 255, 0.12);
+      margin-bottom: 18px;
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      color: var(--cyan);
+    }
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button.tab-btn, button.ctrl-btn {
+      background: #0E1A35;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: all 0.18s ease;
+    }
+    button.tab-btn.active {
+      background: rgba(0, 217, 255, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 217, 255, 0.28);
+    }
+    button.tab-btn:hover, button.ctrl-btn:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .cabinet {
+      width: 100%;
+      max-width: 980px;
+      background: var(--panel);
+      border: 2px solid rgba(0, 217, 255, 0.55);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #050914;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+    .hud-stat span { color: var(--muted); }
+    .hud-stat strong { color: var(--emerald); }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1.5px solid #1C3566;
+      background: #040711;
+      image-rendering: pixelated;
+    }
+    .controls-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .touch-pad {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-link {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(255, 184, 0, 0.5);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+    }
+    .badge-link:hover { background: rgba(255, 184, 0, 0.14); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>⚡ VISHAL-R07 // SILICON ARCADE</h1>
+      <p>Playable Hardware &amp; AI Companion to github.com/vishal-r07</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="btnMario" onclick="switchGame('mario')">🍄 SUPER VISHAL BROS</button>
+      <button class="tab-btn" id="btnSnake" onclick="switchGame('snake')">🐍 CYBER-SNAKE</button>
+      <button class="ctrl-btn" id="btnSound" onclick="toggleSound()">🔊 SFX: ON</button>
+      <a class="badge-link" href="https://github.com/vishal-r07" target="_blank" rel="noopener">← GitHub Profile</a>
+    </div>
+  </header>
+
+  <main class="cabinet">
+    <div class="hud-bar">
+      <div class="hud-stat"><span>MODE: </span><strong id="hudMode">SUPER VISHAL BROS (WORLD 1-1)</strong></div>
+      <div class="hud-stat"><span>SCORE: </span><strong id="hudScore">00000</strong></div>
+      <div class="hud-stat"><span>HIGH: </span><strong id="hudHigh" style="color:#FFB800">00000</strong></div>
+      <div class="hud-stat"><span>STATUS: </span><strong id="hudStatus" style="color:#00D9FF">READY</strong></div>
+    </div>
+
+    <canvas id="arcadeCanvas" width="960" height="460"></canvas>
+
+    <div class="controls-bar">
+      <div id="controlsHint">Controls: ← / → or A / D to Move • SPACE / ↑ / W to Jump • R to Restart</div>
+      <div class="touch-pad">
+        <button class="ctrl-btn" onmousedown="virtualKey('left',true)" onmouseup="virtualKey('left',false)" ontouchstart="virtualKey('left',true)" ontouchend="virtualKey('left',false)">◀</button>
+        <button class="ctrl-btn" onmousedown="virtualKey('up',true)" onmouseup="virtualKey('up',false)" ontouchstart="virtualKey('up',true)" ontouchend="virtualKey('up',false)">▲ / JUMP</button>
+        <button class="ctrl-btn" onmousedown="virtualKey('down',true)" onmouseup="virtualKey('down',false)" ontouchstart="virtualKey('down',true)" ontouchend="virtualKey('down',false)">▼</button>
+        <button class="ctrl-btn" onmousedown="virtualKey('right',true)" onmouseup="virtualKey('right',false)" ontouchstart="virtualKey('right',true)" ontouchend="virtualKey('right',false)">▶</button>
+        <button class="ctrl-btn" onclick="restartActiveGame()">↻ RESTART</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("arcadeCanvas");
+    const ctx = canvas.getContext("2d");
+    const hudMode = document.getElementById("hudMode");
+    const hudScore = document.getElementById("hudScore");
+    const hudHigh = document.getElementById("hudHigh");
+    const hudStatus = document.getElementById("hudStatus");
+    const controlsHint = document.getElementById("controlsHint");
+
+    let activeGame = "mario";
+    let soundOn = true;
+    let audioCtx = null;
+
+    function beep(freq, dur = 0.09, type = "square", vol = 0.08) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("btnSound").textContent = soundOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    }
+
+    const keys = { left: false, right: false, up: false, down: false };
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", " "].includes(e.key)) {
+        e.preventDefault();
+      }
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") keys.up = true;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.down = true;
+      if (e.key === "r" || e.key === "R") restartActiveGame();
+
+      if (activeGame === "snake") {
+        if ((e.key === "ArrowUp" || e.key === "w" || e.key === "W") && snake.dy === 0) snake.nextDir = { x: 0, y: -1 };
+        if ((e.key === "ArrowDown" || e.key === "s" || e.key === "S") && snake.dy === 0) snake.nextDir = { x: 0, y: 1 };
+        if ((e.key === "ArrowLeft" || e.key === "a" || e.key === "A") && snake.dx === 0) snake.nextDir = { x: -1, y: 0 };
+        if ((e.key === "ArrowRight" || e.key === "d" || e.key === "D") && snake.dx === 0) snake.nextDir = { x: 1, y: 0 };
+      }
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") keys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.down = false;
+    });
+
+    function virtualKey(dir, down) {
+      keys[dir] = down;
+      if (activeGame === "snake" && down) {
+        if (dir === "up" && snake.dy === 0) snake.nextDir = { x: 0, y: -1 };
+        if (dir === "down" && snake.dy === 0) snake.nextDir = { x: 0, y: 1 };
+        if (dir === "left" && snake.dx === 0) snake.nextDir = { x: -1, y: 0 };
+        if (dir === "right" && snake.dx === 0) snake.nextDir = { x: 1, y: 0 };
+      }
+    }
+
+    /* ======================== GAME 1: SUPER VISHAL BROS ======================== */
+    const mario = {
+      score: 0,
+      high: Number(localStorage.getItem("vishal_mario_hi") || 0),
+      won: false,
+      over: false,
+      camX: 0,
+      worldW: 2600,
+      groundY: 396,
+      player: { x: 70, y: 348, w: 32, h: 48, vx: 0, vy: 0, onGround: false, facing: 1 },
+      pipes: [
+        { x: 420, y: 332, w: 54, h: 64, label: "ESP32" },
+        { x: 880, y: 312, w: 54, h: 84, label: "FPGA" },
+        { x: 1440, y: 324, w: 54, h: 72, label: "STM32" },
+        { x: 1960, y: 304, w: 54, h: 92, label: "JETSON" },
+      ],
+      blocks: [
+        { x: 260, y: 264, w: 34, h: 34, hit: false, type: "?" },
+        { x: 294, y: 264, w: 34, h: 34, hit: false, type: "brick" },
+        { x: 640, y: 244, w: 34, h: 34, hit: false, type: "?" },
+        { x: 674, y: 244, w: 34, h: 34, hit: false, type: "brick" },
+        { x: 1120, y: 256, w: 34, h: 34, hit: false, type: "?" },
+        { x: 1680, y: 244, w: 34, h: 34, hit: false, type: "?" },
+      ],
+      coins: [],
+      bugs: [
+        { x: 540, y: 368, w: 28, h: 28, vx: -1.4, alive: true, minX: 480, maxX: 840, label: "BUG_01" },
+        { x: 1180, y: 368, w: 28, h: 28, vx: 1.6, alive: true, minX: 960, maxX: 1410, label: "0xDEAD" },
+        { x: 1720, y: 368, w: 28, h: 28, vx: -1.8, alive: true, minX: 1520, maxX: 1930, label: "RACE" },
+      ],
+      particles: [],
+      flagX: 2360,
+    };
+
+    function resetMario() {
+      mario.score = 0;
+      mario.won = false;
+      mario.over = false;
+      mario.camX = 0;
+      mario.player = { x: 70, y: 348, w: 32, h: 48, vx: 0, vy: 0, onGround: false, facing: 1 };
+      mario.blocks.forEach((b) => (b.hit = false));
+      mario.bugs = [
+        { x: 540, y: 368, w: 28, h: 28, vx: -1.4, alive: true, minX: 480, maxX: 840, label: "BUG_01" },
+        { x: 1180, y: 368, w: 28, h: 28, vx: 1.6, alive: true, minX: 960, maxX: 1410, label: "0xDEAD" },
+        { x: 1720, y: 368, w: 28, h: 28, vx: -1.8, alive: true, minX: 1520, maxX: 1930, label: "RACE" },
+      ];
+      mario.coins = [
+        { x: 200, y: 340, taken: false },
+        { x: 500, y: 270, taken: false },
+        { x: 907, y: 252, taken: false },
+        { x: 1260, y: 340, taken: false },
+        { x: 1467, y: 262, taken: false },
+        { x: 1987, y: 244, taken: false },
+        { x: 2150, y: 340, taken: false },
+      ];
+      mario.particles = [];
+    }
+
+    function spawnBurst(x, y, color) {
+      for (let i = 0; i < 12; i++) {
+        const a = (Math.PI * 2 * i) / 12;
+        mario.particles.push({ x, y, vx: Math.cos(a) * 3.2, vy: Math.sin(a) * 3.2 - 1.5, life: 28, color });
+      }
+    }
+
+    function aabb(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function updateMario() {
+      if (mario.won || mario.over) return;
+      const p = mario.player;
+      if (keys.left) { p.vx = -4.6; p.facing = -1; }
+      else if (keys.right) { p.vx = 4.6; p.facing = 1; }
+      else { p.vx *= 0.78; }
+
+      if (keys.up && p.onGround) {
+        p.vy = -12.6;
+        p.onGround = false;
+        beep(520, 0.08, "square");
+      }
+
+      p.vy += 0.56;
+      if (p.vy > 13) p.vy = 13;
+
+      // Horizontal + Pipe collision
+      p.x += p.vx;
+      if (p.x < 10) p.x = 10;
+      if (p.x > mario.worldW - p.w - 10) p.x = mario.worldW - p.w - 10;
+      for (const pipe of mario.pipes) {
+        if (aabb(p, pipe)) {
+          if (p.vx > 0) p.x = pipe.x - p.w;
+          else if (p.vx < 0) p.x = pipe.x + pipe.w;
+        }
+      }
+
+      // Vertical + Ground / Pipe / Block collision
+      p.y += p.vy;
+      p.onGround = false;
+      if (p.y + p.h >= mario.groundY) {
+        p.y = mario.groundY - p.h;
+        p.vy = 0;
+        p.onGround = true;
+      }
+      for (const pipe of mario.pipes) {
+        if (aabb(p, pipe)) {
+          if (p.vy > 0) {
+            p.y = pipe.y - p.h;
+            p.vy = 0;
+            p.onGround = true;
+          }
+        }
+      }
+      for (const b of mario.blocks) {
+        if (aabb(p, b)) {
+          if (p.vy > 0 && p.y + p.h - p.vy <= b.y + 8) {
+            p.y = b.y - p.h;
+            p.vy = 0;
+            p.onGround = true;
+          } else if (p.vy < 0 && p.y - p.vy >= b.y + b.h - 8) {
+            p.y = b.y + b.h;
+            p.vy = 2;
+            if (!b.hit && b.type === "?") {
+              b.hit = true;
+              mario.score += 250;
+              beep(880, 0.12, "triangle");
+              spawnBurst(b.x + 17, b.y, "#FFB800");
+            } else {
+              beep(260, 0.05);
+            }
+          }
+        }
+      }
+
+      // Coins
+      for (const c of mario.coins) {
+        if (!c.taken && Math.hypot(p.x + p.w / 2 - c.x, p.y + p.h / 2 - c.y) < 28) {
+          c.taken = true;
+          mario.score += 100;
+          beep(980, 0.08, "sine");
+          spawnBurst(c.x, c.y, "#00FFA3");
+        }
+      }
+
+      // Bugs
+      for (const bug of mario.bugs) {
+        if (!bug.alive) continue;
+        bug.x += bug.vx;
+        if (bug.x < bug.minX || bug.x + bug.w > bug.maxX) bug.vx *= -1;
+        if (aabb(p, bug)) {
+          if (p.vy > 0 && p.y + p.h - p.vy <= bug.y + 12) {
+            bug.alive = false;
+            p.vy = -9.5;
+            mario.score += 300;
+            beep(340, 0.11, "sawtooth");
+            spawnBurst(bug.x + 14, bug.y + 14, "#FF2A85");
+          } else {
+            mario.over = true;
+            beep(150, 0.35, "sawtooth");
+          }
+        }
+      }
+
+      // Flagpole Victory
+      if (p.x + p.w >= mario.flagX) {
+        mario.won = true;
+        mario.score += 1000;
+        beep(1046, 0.25, "triangle");
+        spawnBurst(mario.flagX, 220, "#00D9FF");
+      }
+
+      if (mario.score > mario.high) {
+        mario.high = mario.score;
+        localStorage.setItem("vishal_mario_hi", String(mario.high));
+      }
+
+      mario.camX = Math.max(0, Math.min(mario.worldW - canvas.width, p.x - canvas.width * 0.36));
+      mario.particles.forEach((pt) => { pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.15; pt.life--; });
+      mario.particles = mario.particles.filter((pt) => pt.life > 0);
+    }
+
+    function drawMario() {
+      ctx.fillStyle = "#060D21";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Stars
+      ctx.fillStyle = "rgba(0, 217, 255, 0.45)";
+      for (let i = 0; i < 40; i++) {
+        const sx = ((i * 197 - mario.camX * 0.2) % canvas.width + canvas.width) % canvas.width;
+        const sy = (i * 83) % 260;
+        ctx.fillRect(sx, sy, 2.2, 2.2);
+      }
+
+      ctx.save();
+      ctx.translate(-mario.camX, 0);
+
+      // Ground
+      ctx.fillStyle = "#102042";
+      ctx.fillRect(0, mario.groundY, mario.worldW, canvas.height - mario.groundY);
+      ctx.fillStyle = "#00FFA3";
+      ctx.fillRect(0, mario.groundY, mario.worldW, 5);
+
+      // Pipes
+      for (const pipe of mario.pipes) {
+        ctx.fillStyle = "#00B873";
+        ctx.fillRect(pipe.x + 5, pipe.y + 14, pipe.w - 10, pipe.h - 14);
+        ctx.fillStyle = "#00FFA3";
+        ctx.fillRect(pipe.x, pipe.y, pipe.w, 16);
+        ctx.fillStyle = "#052E16";
+        ctx.font = "bold 10px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(pipe.label, pipe.x + pipe.w / 2, pipe.y + 38);
+      }
+
+      // Blocks
+      for (const b of mario.blocks) {
+        ctx.fillStyle = b.type === "?" ? (b.hit ? "#475569" : "#FFB800") : "#B45309";
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = "#FFFBEB";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+        if (b.type === "?" && !b.hit) {
+          ctx.fillStyle = "#050811";
+          ctx.font = "bold 18px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("?", b.x + 17, b.y + 23);
+        }
+      }
+
+      // Coins
+      for (const c of mario.coins) {
+        if (c.taken) continue;
+        ctx.fillStyle = "#FFD700";
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#78350F";
+        ctx.font = "bold 11px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("$", c.x, c.y + 4);
+      }
+
+      // Bugs
+      for (const bug of mario.bugs) {
+        if (!bug.alive) continue;
+        ctx.fillStyle = "#9D4EDD";
+        ctx.fillRect(bug.x, bug.y, bug.w, bug.h);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(bug.x + 5, bug.y + 7, 6, 6);
+        ctx.fillRect(bug.x + 17, bug.y + 7, 6, 6);
+        ctx.fillStyle = "#FF2A85";
+        ctx.font = "bold 9px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(bug.label, bug.x + 14, bug.y - 5);
+      }
+
+      // Flagpole + Castle
+      ctx.fillStyle = "#E2E8F0";
+      ctx.fillRect(mario.flagX, 170, 5, mario.groundY - 170);
+      ctx.fillStyle = "#00FFA3";
+      ctx.fillRect(mario.flagX + 5, 174, 44, 24);
+      ctx.fillStyle = "#1E293B";
+      ctx.fillRect(mario.flagX + 60, 290, 96, 106);
+      ctx.fillStyle = "#FFB800";
+      ctx.font = "bold 12px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("CIT LAB", mario.flagX + 108, 330);
+
+      // Player Hero
+      const p = mario.player;
+      ctx.fillStyle = "#FF3B5C"; // Cap
+      ctx.fillRect(p.x + 2, p.y, p.w - 4, 12);
+      ctx.fillStyle = "#FDBA74"; // Face
+      ctx.fillRect(p.x + 4, p.y + 12, p.w - 8, 12);
+      ctx.fillStyle = "#00D9FF"; // Visor
+      ctx.fillRect(p.facing > 0 ? p.x + 14 : p.x + 4, p.y + 14, 14, 5);
+      ctx.fillStyle = "#2563EB"; // Overalls
+      ctx.fillRect(p.x + 4, p.y + 24, p.w - 8, 16);
+      ctx.fillStyle = "#451A03"; // Boots
+      ctx.fillRect(p.x + 2, p.y + 40, 11, 8);
+      ctx.fillRect(p.x + p.w - 13, p.y + 40, 11, 8);
+
+      // Particles
+      for (const pt of mario.particles) {
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, 5, 5);
+      }
+      ctx.restore();
+
+      if (mario.won || mario.over) {
+        ctx.fillStyle = "rgba(5, 8, 17, 0.78)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = mario.won ? "#00FFA3" : "#FF3B5C";
+        ctx.font = "bold 36px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(mario.won ? "STAGE CLEAR! +1000 XP" : "SYSTEM CRASH! PRESS R", canvas.width / 2, canvas.height / 2);
+      }
+
+      hudScore.textContent = String(mario.score).padStart(5, "0");
+      hudHigh.textContent = String(mario.high).padStart(5, "0");
+      hudStatus.textContent = mario.won ? "STAGE CLEAR" : (mario.over ? "GAME OVER" : "RUNNING");
+    }
+
+    /* ======================== GAME 2: CYBER-SNAKE ======================== */
+    const snake = {
+      cols: 32,
+      rows: 15,
+      cell: 28,
+      ox: 32,
+      oy: 20,
+      body: [],
+      dx: 1,
+      dy: 0,
+      nextDir: { x: 1, y: 0 },
+      food: { x: 20, y: 7, label: "AI" },
+      score: 0,
+      high: Number(localStorage.getItem("vishal_snake_hi") || 0),
+      over: false,
+      tickMs: 110,
+      lastTick: 0,
+      tags: ["C++", "RTL", "AI", "RF", "PCB", "MCU", "CUDA"],
+    };
+
+    function spawnFood() {
+      const fx = Math.floor(Math.random() * snake.cols);
+      const fy = Math.floor(Math.random() * snake.rows);
+      const lbl = snake.tags[Math.floor(Math.random() * snake.tags.length)];
+      snake.food = { x: fx, y: fy, label: lbl };
+    }
+
+    function resetSnake() {
+      snake.body = [{ x: 8, y: 7 }, { x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 }];
+      snake.dx = 1;
+      snake.dy = 0;
+      snake.nextDir = { x: 1, y: 0 };
+      snake.score = 0;
+      snake.over = false;
+      snake.tickMs = 110;
+      spawnFood();
+    }
+
+    function updateSnake(ts) {
+      if (snake.over) return;
+      if (ts - snake.lastTick < snake.tickMs) return;
+      snake.lastTick = ts;
+
+      snake.dx = snake.nextDir.x;
+      snake.dy = snake.nextDir.y;
+      const head = { x: snake.body[0].x + snake.dx, y: snake.body[0].y + snake.dy };
+
+      if (
+        head.x < 0 || head.x >= snake.cols ||
+        head.y < 0 || head.y >= snake.rows ||
+        snake.body.some((s) => s.x === head.x && s.y === head.y)
+      ) {
+        snake.over = true;
+        beep(140, 0.3, "sawtooth");
+        return;
+      }
+
+      snake.body.unshift(head);
+      if (head.x === snake.food.x && head.y === snake.food.y) {
+        snake.score += 100;
+        snake.tickMs = Math.max(62, snake.tickMs - 2);
+        beep(780, 0.08, "triangle");
+        spawnFood();
+      } else {
+        snake.body.pop();
+      }
+
+      if (snake.score > snake.high) {
+        snake.high = snake.score;
+        localStorage.setItem("vishal_snake_hi", String(snake.high));
+      }
+    }
+
+    function drawSnake() {
+      ctx.fillStyle = "#040812";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let r = 0; r < snake.rows; r++) {
+        for (let c = 0; c < snake.cols; c++) {
+          ctx.fillStyle = "#0B162C";
+          ctx.fillRect(snake.ox + c * snake.cell, snake.oy + r * snake.cell, snake.cell - 3, snake.cell - 3);
+        }
+      }
+
+      // Food orb
+      const fx = snake.ox + snake.food.x * snake.cell + (snake.cell - 3) / 2;
+      const fy = snake.oy + snake.food.y * snake.cell + (snake.cell - 3) / 2;
+      ctx.fillStyle = "#FFB800";
+      ctx.beginPath();
+      ctx.arc(fx, fy, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#050811";
+      ctx.font = "bold 9px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(snake.food.label, fx, fy + 3);
+
+      // Snake segments
+      snake.body.forEach((seg, idx) => {
+        ctx.fillStyle = idx === 0 ? "#00FFA3" : idx < 4 ? "#00D9FF" : "#9D4EDD";
+        ctx.fillRect(snake.ox + seg.x * snake.cell + 1, snake.oy + seg.y * snake.cell + 1, snake.cell - 5, snake.cell - 5);
+      });
+
+      if (snake.over) {
+        ctx.fillStyle = "rgba(5, 8, 17, 0.78)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#FF3B5C";
+        ctx.font = "bold 36px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("COLLISION DETECTED! PRESS R", canvas.width / 2, canvas.height / 2);
+      }
+
+      hudScore.textContent = String(snake.score).padStart(5, "0");
+      hudHigh.textContent = String(snake.high).padStart(5, "0");
+      hudStatus.textContent = snake.over ? "GAME OVER" : `LEN: ${snake.body.length}`;
+    }
+
+    function switchGame(mode) {
+      activeGame = mode;
+      document.getElementById("btnMario").classList.toggle("active", mode === "mario");
+      document.getElementById("btnSnake").classList.toggle("active", mode === "snake");
+      if (mode === "mario") {
+        hudMode.textContent = "SUPER VISHAL BROS (WORLD 1-1)";
+        controlsHint.textContent = "Controls: ← / → or A / D to Move • SPACE / ↑ / W to Jump • R to Restart";
+      } else {
+        hudMode.textContent = "CYBER-SNAKE (CONTRIBUTION EATER)";
+        controlsHint.textContent = "Controls: Arrow Keys or WASD to Steer • R to Restart";
+      }
+    }
+
+    function restartActiveGame() {
+      if (activeGame === "mario") resetMario();
+      else resetSnake();
+    }
+
+    function loop(ts) {
+      if (activeGame === "mario") {
+        updateMario();
+        drawMario();
+      } else {
+        updateSnake(ts);
+        drawSnake();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    resetMario();
+    resetSnake();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

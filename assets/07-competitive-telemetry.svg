@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="100%" height="240" role="img" aria-label="Competitive Coding Arena Telemetry">
+  <title>Competitive Coding Arena Telemetry</title>
+  <defs>
+    <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-strong" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.14"/>
+    </pattern>
+    <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#1E3563" fill-opacity="0.55"/>
+    </pattern>
+
+    <linearGradient id="compBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050812"/>
+      <stop offset="100%" stop-color="#0A1328"/>
+    </linearGradient>
+      </defs>
+  <style>
+    .mono { font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+
+  </style>
+
+  <rect width="1200" height="240" rx="16" fill="url(#compBg)" stroke="#1E3563" stroke-width="1.5"/>
+  <rect x="24" y="20" width="564" height="200" rx="14" fill="#081022" stroke="#FFB800" stroke-opacity="0.6" stroke-width="1.5"/>
+  <path d="M 24 32 L 24 20 L 36 20" fill="none" stroke="#FFB800" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 576 20 L 588 20 L 588 32" fill="none" stroke="#FFB800" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 24 208 L 24 220 L 36 220" fill="none" stroke="#FFB800" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 576 220 L 588 220 L 588 208" fill="none" stroke="#FFB800" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="120" cy="120" r="56" fill="#050811" stroke="#172A4E" stroke-width="10"/>
+  <circle cx="120" cy="120" r="56" fill="none" stroke="#FFB800" stroke-width="10" stroke-linecap="round" stroke-dasharray="274.4 351.9" transform="rotate(-90 120 120)" filter="url(#glow-cyan)"><animate attributeName="stroke-dasharray" values="0 351.9;274.4 351.9" dur="1.8s" fill="freeze"/></circle>
+  <circle cx="120" cy="120" r="68" fill="none" stroke="#FFB800" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.55"><animateTransform attributeName="transform" type="rotate" from="0 120 120" to="360 120 120" dur="12s" repeatCount="indefinite"/></circle>
+  <text x="120" y="125" text-anchor="middle" class="mono" font-size="16" font-weight="bold" fill="#F1F5F9">78%</text>
+  <text x="208" y="62" class="mono" font-size="12" font-weight="bold" fill="#FFB800">LEETCODE ARENA</text>
+  <text x="208" y="98" class="sans" font-size="24" font-weight="900" fill="#F1F5F9">200+ PROBLEMS SOLVED</text>
+  <text x="208" y="124" class="mono" font-size="10.5" fill="#94A3B8">ALGORITHMS • BITWISE • DP • TREES</text>
+  <rect x="208" y="144" width="190" height="28" rx="6" fill="#0D1933" stroke="#FFB800" stroke-opacity="0.7"/>
+  <text x="303" y="162" text-anchor="middle" class="mono" font-size="11" font-weight="bold" fill="#FFB800">RANK: TOP CODER</text>
+  <circle cx="560" cy="46" r="5" fill="#00FFA3"><animate attributeName="opacity" values="1;0.25;1" dur="1.3s" repeatCount="indefinite"/></circle>
+  <rect x="612" y="20" width="564" height="200" rx="14" fill="#081022" stroke="#00D9FF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <path d="M 612 32 L 612 20 L 624 20" fill="none" stroke="#00D9FF" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 1164 20 L 1176 20 L 1176 32" fill="none" stroke="#00D9FF" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 612 208 L 612 220 L 624 220" fill="none" stroke="#00D9FF" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 1164 220 L 1176 220 L 1176 208" fill="none" stroke="#00D9FF" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="708" cy="120" r="56" fill="#050811" stroke="#172A4E" stroke-width="10"/>
+  <circle cx="708" cy="120" r="56" fill="none" stroke="#00D9FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="323.7 351.9" transform="rotate(-90 708 120)" filter="url(#glow-cyan)"><animate attributeName="stroke-dasharray" values="0 351.9;323.7 351.9" dur="1.8s" fill="freeze"/></circle>
+  <circle cx="708" cy="120" r="68" fill="none" stroke="#00D9FF" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.55"><animateTransform attributeName="transform" type="rotate" from="0 708 120" to="360 708 120" dur="12s" repeatCount="indefinite"/></circle>
+  <text x="708" y="125" text-anchor="middle" class="mono" font-size="16" font-weight="bold" fill="#F1F5F9">92%</text>
+  <text x="796" y="62" class="mono" font-size="12" font-weight="bold" fill="#00D9FF">SKILLRACK ARENA</text>
+  <text x="796" y="98" class="sans" font-size="24" font-weight="900" fill="#F1F5F9">1,200+ PROBLEMS SOLVED</text>
+  <text x="796" y="124" class="mono" font-size="10.5" fill="#94A3B8">C • C++ • PYTHON • DAILY CHALLENGES</text>
+  <rect x="796" y="144" width="190" height="28" rx="6" fill="#0D1933" stroke="#00D9FF" stroke-opacity="0.7"/>
+  <text x="891" y="162" text-anchor="middle" class="mono" font-size="11" font-weight="bold" fill="#00D9FF">RANK: GRANDMASTER</text>
+  <circle cx="1148" cy="46" r="5" fill="#00FFA3"><animate attributeName="opacity" values="1;0.25;1" dur="1.3s" repeatCount="indefinite"/></circle>
+</svg>
