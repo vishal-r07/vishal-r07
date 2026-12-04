@@ -15,17 +15,16 @@
 class Vishal:
     name       = "Vishal Meyyappan R"
     role       = "Embedded Systems + AI Engineer"
-    location   = "Tainan, Taiwan 🇹🇼"
     college    = "Chennai Institute of Technology"
     degree     = "B.E. ECE — Advanced Communication Tech"
 
     languages  = ["Tamil 🌿", "English 🌐",
-                  "Mandarin N2 🐉", "German 🔰"]
+                  "Mandarin N2 🐉"]
 
     superpowers = [
         "Making hardware talk to each other",
         "Teaching machines to see Sign Language",
-        "Winning hackathons at NITs & IITs",
+        "Winning hackathons",
         "Building radars from scratch (literally)"
     ]
 
