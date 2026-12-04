@@ -178,7 +178,7 @@ I enjoy working across hardware and software: translating system requirements in
 
 <hr/>
 
-<h2>Competitive Programming</h2>
+<h2>Competitive Programming & Additional Interests</h2>
 
 <p>
 <a href="https://leetcode.com/vishalmeyyappan"><img src="https://img.shields.io/badge/LeetCode-200%2B%20Problems-FFA116?style=flat-square&logo=leetcode&logoColor=black" alt="LeetCode 200+ problems"/></a>
