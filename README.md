@@ -62,6 +62,16 @@ My playground includes embedded systems, connected vehicles, edge AI, software-d
 Build systems that sense the real world, understand what is happening, communicate reliably and do something useful about it.
 </blockquote>
 
+<div align="center">
+
+<strong>FIELD CAPABILITIES</strong><br/>
+Hardware integration · Sign-language computer vision · Radar prototyping · Hackathon builds
+
+<strong>CURRENT BUILD PHILOSOPHY</strong><br/>
+Building the future, one register at a time.
+
+</div>
+
 ---
 
 <h2 align="center">02 / FLIGHT RECORD — ACHIEVEMENTS UNLOCKED</h2>
@@ -150,6 +160,8 @@ Building intelligent edge concepts where sensor data, computer vision and microc
 
 ### PROGRAMMING / DIGITAL DESIGN
 <img src="https://skillicons.dev/icons?i=c,cpp,python,java,js,html,css,verilog&theme=dark" alt="Programming technologies" />
+<br/>
+<sub>C · C++ · Python · Verilog / SystemVerilog · Java · JavaScript · HTML · CSS</sub>
 
 ### RF / CAD / ENGINEERING TOOLS
 <img src="https://img.shields.io/badge/CST%20STUDIO-FF0000?style=flat-square" alt="CST Studio" />
